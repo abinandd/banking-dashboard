@@ -1,3 +1,92 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { AccountDetails } from './accounts/account-details/account-details';
+import { AccountLedger } from './accounts/account-ledger/account-ledger';
+import { AccountStatus } from './accounts/account-status/account-status';
+import { AllAccounts } from './accounts/all-accounts/all-accounts';
+import { BalanceHistory } from './accounts/balance-history/balance-history';
+import { AuditLogs } from './audit-logs/audit-logs';
+import { CustomerAccounts } from './customers/customer-accounts/customer-accounts';
+import { CustomerDetails } from './customers/customer-details/customer-details';
+import { CustomerList } from './customers/customer-list/customer-list';
+import { AccountActivity } from './dashboard/account-activity/account-activity';
+import { AvailableBalance } from './dashboard/available-balance/available-balance';
+import { IncomeExpense } from './dashboard/income-expense/income-expense';
+import { RecentTransactions } from './dashboard/recent-transactions/recent-transactions';
+import { SpendingChart } from './dashboard/spending-chart/spending-chart';
+import { TotalBalance } from './dashboard/total-balance/total-balance';
+import { TransactionVolume } from './dashboard/transaction-volume/transaction-volume';
+import { BlockedTransactions } from './fraud-and-risk/blocked-transactions/blocked-transactions';
+import { FraudAlerts } from './fraud-and-risk/fraud-alerts/fraud-alerts';
+import { RiskDashboard } from './fraud-and-risk/risk-dashboard/risk-dashboard';
+import { RiskScores } from './fraud-and-risk/risk-scores/risk-scores';
+import { BalanceVerification } from './ledger/balance-verification/balance-verification';
+import { DebitCredit } from './ledger/debit-credit/debit-credit';
+import { DoubleEntry } from './ledger/double-entry/double-entry';
+import { GeneralLedger } from './ledger/general-ledger/general-ledger';
+import { LedgerTransactionDetails } from './ledger/ledger-transaction-details/ledger-transaction-details';
+import { Notifications } from './notifications/notifications';
+import { Matched } from './reconciliation/matched/matched';
+import { Mismatched } from './reconciliation/mismatched/mismatched';
+import { Pending } from './reconciliation/pending/pending';
+import { ReconciliationReports } from './reconciliation/reconciliation-reports/reconciliation-reports';
+import { ReconciliationStatus } from './reconciliation/reconciliation-status/reconciliation-status';
+import { Settings } from './settings/settings';
+import { SystemHealth } from './system-health/system-health';
+import { AllTransactions } from './transactions/all-transactions/all-transactions';
+import { Filters } from './transactions/filters/filters';
+import { Search } from './transactions/search/search';
+import { TransactionDetails } from './transactions/transaction-details/transaction-details';
+import { TransactionTimeline } from './transactions/transaction-timeline/transaction-timeline';
+import { NewTransfer } from './transfers/new-transfer/new-transfer';
+import { ScheduledTransfers } from './transfers/scheduled-transfers/scheduled-transfers';
+import { TransferConfirmation } from './transfers/transfer-confirmation/transfer-confirmation';
+import { TransferHistory } from './transfers/transfer-history/transfer-history';
+import { TransferStatus } from './transfers/transfer-status/transfer-status';
+
+export const routes: Routes = [
+  { path: "", redirectTo: "dashboard/total-balance", pathMatch: "full" },
+  { path: 'accounts/account-details', component: AccountDetails },
+  { path: 'accounts/account-ledger', component: AccountLedger },
+  { path: 'accounts/account-status', component: AccountStatus },
+  { path: 'accounts/all-accounts', component: AllAccounts },
+  { path: 'accounts/balance-history', component: BalanceHistory },
+  { path: 'audit-logs', component: AuditLogs },
+  { path: 'customers/customer-accounts', component: CustomerAccounts },
+  { path: 'customers/customer-details', component: CustomerDetails },
+  { path: 'customers/customer-list', component: CustomerList },
+  { path: 'dashboard/account-activity', component: AccountActivity },
+  { path: 'dashboard/available-balance', component: AvailableBalance },
+  { path: 'dashboard/income-expense', component: IncomeExpense },
+  { path: 'dashboard/recent-transactions', component: RecentTransactions },
+  { path: 'dashboard/spending-chart', component: SpendingChart },
+  { path: 'dashboard/total-balance', component: TotalBalance },
+  { path: 'dashboard/transaction-volume', component: TransactionVolume },
+  { path: 'fraud-and-risk/blocked-transactions', component: BlockedTransactions },
+  { path: 'fraud-and-risk/fraud-alerts', component: FraudAlerts },
+  { path: 'fraud-and-risk/risk-dashboard', component: RiskDashboard },
+  { path: 'fraud-and-risk/risk-scores', component: RiskScores },
+  { path: 'ledger/balance-verification', component: BalanceVerification },
+  { path: 'ledger/debit-credit', component: DebitCredit },
+  { path: 'ledger/double-entry', component: DoubleEntry },
+  { path: 'ledger/general-ledger', component: GeneralLedger },
+  { path: 'ledger/ledger-transaction-details', component: LedgerTransactionDetails },
+  { path: 'notifications', component: Notifications },
+  { path: 'reconciliation/matched', component: Matched },
+  { path: 'reconciliation/mismatched', component: Mismatched },
+  { path: 'reconciliation/pending', component: Pending },
+  { path: 'reconciliation/reconciliation-reports', component: ReconciliationReports },
+  { path: 'reconciliation/reconciliation-status', component: ReconciliationStatus },
+  { path: 'settings', component: Settings },
+  { path: 'system-health', component: SystemHealth },
+  { path: 'transactions/all-transactions', component: AllTransactions },
+  { path: 'transactions/filters', component: Filters },
+  { path: 'transactions/search', component: Search },
+  { path: 'transactions/transaction-details', component: TransactionDetails },
+  { path: 'transactions/transaction-timeline', component: TransactionTimeline },
+  { path: 'transfers/new-transfer', component: NewTransfer },
+  { path: 'transfers/scheduled-transfers', component: ScheduledTransfers },
+  { path: 'transfers/transfer-confirmation', component: TransferConfirmation },
+  { path: 'transfers/transfer-history', component: TransferHistory },
+  { path: 'transfers/transfer-status', component: TransferStatus },
+];
