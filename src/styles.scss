@@ -1,1 +1,58 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-ink-950: #0a0f1e;
+  --color-ink-900: #0f1729;
+  --color-ink-800: #16213a;
+  --color-ink-700: #1f2c4a;
+  --color-ink-600: #2c3c60;
+
+  --color-canvas: #f5f6f8;
+  --color-surface: #ffffff;
+
+  --color-accent-500: #2d6cdf;
+  --color-accent-600: #2557b8;
+  --color-accent-400: #5b8ef0;
+
+  --color-teal-500: #0e9f8c;
+  --color-teal-600: #0b8574;
+
+  --color-success-500: #16a34a;
+  --color-danger-500: #dc2626;
+  --color-warning-500: #d97706;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-ink-900);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd2de;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

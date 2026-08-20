@@ -1,31 +1,84 @@
-<div style="display: flex; height: 100vh;">
+<div class="flex h-screen bg-canvas text-ink-900">
   <!-- Sidebar -->
-  <aside style="width: 250px; background: #f4f4f4; padding: 20px; overflow-y: auto;">
-    <h2>Banking Dashboard</h2>
-    <nav>
-      <ul style="list-style: none; padding: 0; line-height: 2;">
-        <li><strong>Dashboard</strong></li>
-        <li><a routerLink="/dashboard/total-balance">Total Balance</a></li>
-        <li><a routerLink="/dashboard/account-activity">Account Activity</a></li>
-        
-        <li style="margin-top: 10px;"><strong>Accounts</strong></li>
-        <li><a routerLink="/accounts/all-accounts">All Accounts</a></li>
-        <li><a routerLink="/accounts/account-details">Account Details</a></li>
-        
-        <li style="margin-top: 10px;"><strong>Transfers</strong></li>
-        <li><a routerLink="/transfers/new-transfer">New Transfer</a></li>
-        <li><a routerLink="/transfers/transfer-history">Transfer History</a></li>
-        
-        <!-- Add more links as needed -->
-        <li style="margin-top: 10px;"><strong>Other</strong></li>
-        <li><a routerLink="/settings">Settings</a></li>
-        <li><a routerLink="/notifications">Notifications</a></li>
-      </ul>
+  <aside class="flex w-64 shrink-0 flex-col bg-ink-950 text-slate-300">
+    <div class="flex items-center gap-2 px-5 py-5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-md bg-accent-500 font-display text-sm font-bold text-white">
+        L
+      </div>
+      <div>
+        <p class="font-display text-sm font-semibold tracking-wide text-white">Ledgerline</p>
+        <p class="text-[11px] text-slate-500">Core Banking Console</p>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-3 pb-6">
+      @for (group of navGroups; track group.label) {
+        <div class="mb-5">
+          <p class="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-600">
+            {{ group.label }}
+          </p>
+          <ul class="space-y-0.5">
+            @for (item of group.items; track item.path) {
+              <li>
+                <a
+                  [routerLink]="item.path"
+                  routerLinkActive="bg-ink-800 text-white border-accent-500"
+                  class="flex items-center gap-2.5 rounded-md border-l-2 border-transparent px-2.5 py-1.5 text-[13px] text-slate-400 transition-colors hover:bg-ink-800 hover:text-white"
+                >
+                  <span class="text-[15px] leading-none">{{ item.icon }}</span>
+                  <span>{{ item.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
     </nav>
+
+    <div class="border-t border-ink-800 px-4 py-4">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-500 text-xs font-semibold text-white">
+          SM
+        </div>
+        <div class="min-w-0">
+          <p class="truncate text-[13px] font-medium text-white">skillmountlive1</p>
+          <p class="truncate text-[11px] text-slate-500">Operations Analyst</p>
+        </div>
+      </div>
+    </div>
   </aside>
 
-  <!-- Main Content -->
-  <main style="flex: 1; padding: 20px; background: #fff; overflow-y: auto;">
-    <router-outlet></router-outlet>
-  </main>
+  <!-- Main column -->
+  <div class="flex flex-1 flex-col overflow-hidden">
+    <!-- Topbar -->
+    <header class="flex h-14 shrink-0 items-center justify-between border-b border-slate-200 bg-surface px-6">
+      <div class="flex items-center gap-2 text-sm text-slate-500">
+        <span>Ledgerline</span>
+        <span class="text-slate-300">/</span>
+        <span class="font-medium text-ink-900">Console</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="relative hidden sm:block">
+          <input
+            type="text"
+            placeholder="Search accounts, transactions, customers..."
+            class="w-72 rounded-md border border-slate-200 bg-canvas px-3 py-1.5 text-[13px] text-ink-900 placeholder:text-slate-400 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20"
+          />
+        </div>
+        <button
+          class="relative rounded-md p-1.5 text-slate-500 hover:bg-canvas hover:text-ink-900"
+          routerLink="/notifications"
+          aria-label="Notifications"
+        >
+          <span class="text-lg leading-none">🔔</span>
+          <span class="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-danger-500"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Routed content -->
+    <main class="flex-1 overflow-y-auto p-6">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
 </div>
